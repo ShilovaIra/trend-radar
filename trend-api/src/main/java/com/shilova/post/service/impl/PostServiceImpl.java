@@ -30,9 +30,11 @@ public class PostServiceImpl implements PostService {
 
         Post post = new Post();
         post.setAuthor(postRequest.author());
+        post.setContent(postRequest.content());
         post.setCategory(postRequest.category());
         post.setTitle(postRequest.title());
         post.setCreatedAt(Instant.now());
+        post.setUpdatedAt(Instant.now());
 
         Post createdPost = postRepository.save(post);
 
@@ -41,7 +43,6 @@ public class PostServiceImpl implements PostService {
     }
 
     public PostResponse getPostById(UUID id) {
-        Object a;
         log.debug("getPostById = {}", id);
         Post post = postRepository.findById(id)
                 .orElseThrow(() -> new PostNotFoundException(id));

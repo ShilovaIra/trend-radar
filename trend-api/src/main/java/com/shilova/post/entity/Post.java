@@ -24,6 +24,9 @@ public class Post {
     @Column(name = "title", nullable = false)
     String title;
 
+    @Column(name = "content", nullable = false)
+    String content;
+
     @Column(name = "author", nullable = false)
     String author;
 
@@ -32,5 +35,8 @@ public class Post {
 
     @Column(name = "created_at", nullable = false)
     Instant createdAt;
+
+    @Column(name = "updated_at", nullable = false)
+    Instant updatedAt;
 
 }

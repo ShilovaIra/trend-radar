@@ -8,16 +8,20 @@ public class PostMapper {
     public static PostResponse toDto(Post post) {
         return new PostResponse(post.getId(),
                 post.getTitle(),
+                post.getContent(),
                 post.getAuthor(),
                 post.getCategory(),
-                post.getCreatedAt());
+                post.getCreatedAt(),
+                post.getUpdatedAt());
     }
 
     public static Post toEntity(PostResponse postResponse) {
         return new Post(postResponse.id(),
                 postResponse.title(),
+                postResponse.content(),
                 postResponse.author(),
                 postResponse.category(),
-                postResponse.createdAt());
+                postResponse.createdAt(),
+                postResponse.updatedAt());
     }
 }
