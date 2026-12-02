@@ -1,10 +1,7 @@
 package com.shilova.post.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -39,4 +36,38 @@ public class Post {
     @Column(name = "updated_at", nullable = false)
     Instant updatedAt;
 
+    @Column(name = "deleted_at")
+    Instant deletedAt;
+
+    @Version
+    @Column(name = "version", nullable = false)
+    Long version;
+
+    public boolean isDeleted() {
+        return deletedAt != null;
+    }
+
+    public void markAsDeleted() {
+        this.deletedAt = Instant.now();
+    }
+
+    @Override
+    public String toString() {
+        return "Post{" +
+                "id=" + id +
+                ", title='" + title + '\'' +
+                ", content='" + content + '\'' +
+                ", author='" + author + '\'' +
+                ", category='" + category + '\'' +
+                ", createdAt=" + createdAt +
+                ", updatedAt=" + updatedAt +
+                ", deletedAt=" + deletedAt +
+                '}';
+    }
+
+    public void update(String title, String content) {
+        this.setTitle(title);
+        this.setContent(content);
+        this.setUpdatedAt(Instant.now());
+    }
 }

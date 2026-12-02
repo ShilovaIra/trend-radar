@@ -2,6 +2,7 @@ package com.shilova.post.controller;
 
 import com.shilova.post.dto.CreatePostRequest;
 import com.shilova.post.dto.PostResponse;
+import com.shilova.post.dto.UpdatePostRequest;
 import com.shilova.post.service.PostService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -50,5 +51,18 @@ public class PostController {
     public ResponseEntity<PostResponse> getPost(@PathVariable UUID id) {
         log.debug("Received request to get post by id={}", id);
         return ResponseEntity.ok(postService.getPostById(id));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<PostResponse> updatePost(@PathVariable UUID id,
+                                                   @Valid @RequestBody UpdatePostRequest request) {
+        log.debug("Received request to update post by id={} with body -{}", id, request.toString());
+        return ResponseEntity.ok(postService.updatePostById(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletePost(@PathVariable UUID id) {
+        log.debug("Received request to delete post by id={}", id);
+        return ResponseEntity.noContent().build();
     }
 }

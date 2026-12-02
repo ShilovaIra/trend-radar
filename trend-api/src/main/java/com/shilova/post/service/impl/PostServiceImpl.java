@@ -3,6 +3,7 @@ package com.shilova.post.service.impl;
 import com.shilova.post.PostMapper;
 import com.shilova.post.dto.CreatePostRequest;
 import com.shilova.post.dto.PostResponse;
+import com.shilova.post.dto.UpdatePostRequest;
 import com.shilova.post.entity.Post;
 import com.shilova.config.exception.PostNotFoundException;
 import com.shilova.post.repository.PostRepository;
@@ -26,7 +27,7 @@ public class PostServiceImpl implements PostService {
 
     @Transactional
     public PostResponse createPost(CreatePostRequest postRequest) {
-        log.debug("Create post.");
+        log.debug("Create post -{} ", postRequest);
 
         Post post = new Post();
         post.setAuthor(postRequest.author());
@@ -38,22 +39,49 @@ public class PostServiceImpl implements PostService {
 
         Post createdPost = postRepository.save(post);
 
-        log.info("Post created successfully, id = {}", post.getId());
+        log.info("Post created successfully with id = {}", post.getId());
         return PostMapper.toDto(createdPost);
     }
 
+    @Transactional(readOnly = true)
     public PostResponse getPostById(UUID id) {
-        log.debug("getPostById = {}", id);
-        Post post = postRepository.findById(id)
+        log.debug("Get post by id = {}", id);
+        Post post = postRepository.findByIdAndDeletedAtIsNull(id)
                 .orElseThrow(() -> new PostNotFoundException(id));
-        log.debug("Post with id = {} was found!", id);
+        log.debug("Post with id = {} was found", id);
         return PostMapper.toDto(post);
     }
 
     @Transactional(readOnly = true)
     public Page<PostResponse> getPosts(Pageable pageable) {
+        log.debug("Get all posts");
         return postRepository.findAll(pageable)
                 .map(PostMapper::toDto);
 
+    }
+
+    @Override
+    @Transactional
+    public PostResponse updatePostById(UUID id, UpdatePostRequest request) {
+        log.debug("Update post by id = {}, request = {}", id, request);
+        Post post = findActivePostById(id);
+        post.update(request.title(), request.content());
+        postRepository.flush();
+        log.debug("Post with id = {} updated with fields = {}", id, post);
+        return PostMapper.toDto((post));
+    }
+
+    @Override
+    @Transactional
+    public void deletePostById(UUID id) {
+        log.debug("Delete post by id = {}", id);
+        Post post = findActivePostById(id);
+        post.markAsDeleted();
+        log.debug("Post with id = {} was deleted", id);
+    }
+
+    private Post findActivePostById(UUID id) {
+        return postRepository.findByIdAndDeletedAtIsNull(id)
+                .orElseThrow(() -> new PostNotFoundException(id));
     }
 }

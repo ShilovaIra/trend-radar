@@ -11,7 +11,9 @@ public record PostResponse(
         String author,
         String category,
         Instant createdAt,
-        Instant updatedAt) {
+        Instant updatedAt,
+        Instant deletedAt,
+        Long version) {
 
     @Override
     public boolean equals(Object o) {
@@ -23,11 +25,14 @@ public record PostResponse(
                 && Objects.equals(author, that.author)
                 && Objects.equals(category, that.category)
                 && Objects.equals(createdAt, that.createdAt)
-                && Objects.equals(updatedAt, that.updatedAt);
+                && Objects.equals(updatedAt, that.updatedAt)
+                && Objects.equals(deletedAt, that.deletedAt)
+                && Objects.equals(version, that.version);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, title, content, author, category, createdAt, updatedAt);
+        return Objects.hash(id, title, content, author, category,
+                createdAt, updatedAt, deletedAt, version);
     }
 }

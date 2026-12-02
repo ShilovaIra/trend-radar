@@ -12,7 +12,9 @@ public class PostMapper {
                 post.getAuthor(),
                 post.getCategory(),
                 post.getCreatedAt(),
-                post.getUpdatedAt());
+                post.getUpdatedAt(),
+                post.getDeletedAt(),
+                post.getVersion());
     }
 
     public static Post toEntity(PostResponse postResponse) {
@@ -22,6 +24,8 @@ public class PostMapper {
                 postResponse.author(),
                 postResponse.category(),
                 postResponse.createdAt(),
-                postResponse.updatedAt());
+                postResponse.updatedAt(),
+                postResponse.deletedAt(),
+                postResponse.version());
     }
 }
