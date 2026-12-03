@@ -10,3 +10,7 @@ databaseChangeLog:
   - include:
       file: changes/003-add-version-row.sql
       relativeToChangelogFile: true
+
+  - include:
+      file: changes/004-create-post-interactions.sql
+      relativeToChangelogFile: true
