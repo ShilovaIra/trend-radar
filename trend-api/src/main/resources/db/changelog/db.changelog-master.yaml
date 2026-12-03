@@ -14,3 +14,7 @@ databaseChangeLog:
   - include:
       file: changes/004-create-post-interactions.sql
       relativeToChangelogFile: true
+
+  - include:
+     file: changes/005-change-postId-column-type-postinteraction.sql
+     relativeToChangelogFile: true

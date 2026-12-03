@@ -5,7 +5,7 @@ import java.util.UUID;
 
 public record PostInteractionEvent(
         UUID eventId,
-        Long postId,
+        UUID postId,
         Long userId,
         InteractionType type,
         Instant occurredAt,

@@ -27,7 +27,7 @@ public class PostInteraction {
     private UUID eventId;
 
     @Column(name = "post_id", nullable = false)
-    private Long postId;
+    private UUID postId;
 
     @Column(name = "user_id", nullable = false)
     private Long userId;
